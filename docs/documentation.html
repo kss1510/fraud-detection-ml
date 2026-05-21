@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Docs — Credit Card Fraud Detection System</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0d1117;--bg2:#161b22;--bg3:#1c2330;--border:#30363d;
+  --text:#e6edf3;--muted:#7d8590;--hint:#484f58;
+  --blue:#58a6ff;--blue-bg:#0d2340;
+  --green:#3fb950;--green-bg:#0d2818;
+  --amber:#d29922;--amber-bg:#2a1d00;
+  --red:#f85149;--red-bg:#2d1117;
+  --purple:#bc8cff;--purple-bg:#1e1240;
+  --radius:8px;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.6;}
+
+nav{background:var(--bg2);border-bottom:1px solid var(--border);padding:1rem 2rem;display:flex;align-items:center;gap:16px;}
+.nav-logo{font-size:15px;font-weight:600;color:var(--text);text-decoration:none;}
+.nav-links{display:flex;gap:8px;margin-left:auto;}
+.nav-links a{font-size:13px;color:var(--muted);text-decoration:none;padding:5px 10px;border-radius:6px;transition:all .15s;}
+.nav-links a:hover,.nav-links a.active{color:var(--text);background:var(--bg3);}
+
+.hero{padding:3rem 2rem 2rem;max-width:960px;margin:0 auto;}
+.hero-tag{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:var(--purple);background:var(--purple-bg);border:1px solid #3a2060;padding:3px 10px;border-radius:20px;margin-bottom:16px;letter-spacing:.05em;text-transform:uppercase;}
+.hero h1{font-size:32px;font-weight:600;line-height:1.3;margin-bottom:10px;}
+.hero h1 span{color:var(--blue);}
+.hero p{font-size:15px;color:var(--muted);max-width:620px;line-height:1.7;}
+.hero-meta{display:flex;gap:16px;margin-top:16px;flex-wrap:wrap;}
+.hero-meta-item{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:5px;}
+.hero-meta-item strong{color:var(--text);}
+
+.content{max-width:960px;margin:0 auto;padding:0 2rem 4rem;display:grid;grid-template-columns:220px 1fr;gap:2rem;align-items:start;}
+
+/* SIDEBAR */
+.sidebar{position:sticky;top:2rem;}
+.sidebar-section{margin-bottom:1.5rem;}
+.sidebar-title{font-size:11px;font-weight:600;color:var(--hint);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px;}
+.sidebar-link{display:block;font-size:13px;color:var(--muted);text-decoration:none;padding:4px 8px;border-radius:5px;transition:all .15s;margin-bottom:2px;}
+.sidebar-link:hover{color:var(--text);background:var(--bg2);}
+
+/* MAIN */
+.main{}
+.doc-section{margin-bottom:3rem;scroll-margin-top:2rem;}
+.doc-section h2{font-size:20px;font-weight:600;margin-bottom:4px;padding-bottom:12px;border-bottom:1px solid var(--border);}
+.doc-section h3{font-size:15px;font-weight:600;color:var(--blue);margin:1.5rem 0 8px;}
+.doc-section p{font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:12px;}
+.doc-section ul{list-style:none;display:flex;flex-direction:column;gap:6px;margin-bottom:12px;}
+.doc-section ul li{font-size:14px;color:var(--muted);display:flex;gap:8px;line-height:1.6;}
+.doc-section ul li::before{content:'•';color:var(--blue);flex-shrink:0;margin-top:1px;}
+.doc-section ul li strong{color:var(--text);}
+
+/* SPEC TABLE */
+.spec-table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0;}
+.spec-table th{text-align:left;padding:8px 12px;font-size:11px;font-weight:600;color:var(--hint);text-transform:uppercase;letter-spacing:.05em;border-bottom:1px solid var(--border);}
+.spec-table td{padding:10px 12px;border-bottom:1px solid var(--bg3);vertical-align:top;}
+.spec-table td:first-child{color:var(--muted);width:160px;font-family:'JetBrains Mono',monospace;font-size:12px;}
+.spec-table td:last-child{color:var(--text);}
+.spec-table tr:last-child td{border-bottom:none;}
+
+/* BADGE */
+.badge{display:inline-block;font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;text-transform:uppercase;letter-spacing:.04em;}
+.badge-blue{background:var(--blue-bg);color:var(--blue);}
+.badge-green{background:var(--green-bg);color:var(--green);}
+.badge-amber{background:var(--amber-bg);color:var(--amber);}
+.badge-red{background:var(--red-bg);color:var(--red);}
+.badge-purple{background:var(--purple-bg);color:var(--purple);}
+
+/* FILE TREE */
+.file-tree{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:16px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:2;}
+.ft-dir{color:var(--blue);}
+.ft-file{color:var(--text);}
+.ft-comment{color:var(--hint);}
+.ft-indent{padding-left:20px;}
+.ft-indent2{padding-left:40px;}
+
+/* FEATURE GRID */
+.feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0;}
+.feature-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;}
+.feature-card-icon{font-size:20px;margin-bottom:8px;}
+.feature-card-title{font-size:13px;font-weight:600;color:var(--text);margin-bottom:4px;}
+.feature-card-desc{font-size:12px;color:var(--muted);line-height:1.6;}
+
+/* CODE INLINE */
+code{background:var(--bg3);border:1px solid var(--border);border-radius:4px;padding:1px 6px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--blue);}
+
+/* FLOW */
+.flow{display:flex;flex-direction:column;gap:8px;margin:12px 0;}
+.flow-row{display:flex;align-items:center;gap:10px;}
+.flow-box{background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:8px 14px;font-size:13px;flex:1;}
+.flow-box.blue{border-color:#1a3a5c;color:var(--blue);}
+.flow-box.green{border-color:#1a4020;color:var(--green);}
+.flow-box.amber{border-color:#4a3000;color:var(--amber);}
+.flow-box.purple{border-color:#3a2060;color:var(--purple);}
+.flow-arrow{color:var(--hint);font-size:14px;flex-shrink:0;}
+
+@media(max-width:720px){
+  .content{grid-template-columns:1fr;}
+  .sidebar{display:none;}
+  .feature-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">💳 Fraud Detection</a>
+  <div class="nav-links">
+    <a href="#">Home</a>
+    <a href="#">About</a>
+    <a href="#">Detection</a>
+    <a href="#">Algorithm</a>
+    <a href="#" class="active">Docs</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-tag">📄 Project Documentation</div>
+  <h1>Credit Card Fraud Detection — <span>Complete Specs</span></h1>
+  <p>Full technical documentation, feature list, architecture overview, and project specifications for the ML-based credit card fraud detection system.</p>
+  <div class="hero-meta">
+    <div class="hero-meta-item">Version <strong>1.0</strong></div>
+    <div class="hero-meta-item">Model <strong>Soft Voting Classifier</strong></div>
+    <div class="hero-meta-item">Algorithm <strong>Ensemble (RF + LR + XGB)</strong></div>
+    <div class="hero-meta-item">Stack <strong>HTML · JS · Python · Flask</strong></div>
+    <div class="hero-meta-item">Date <strong>2026</strong></div>
+  </div>
+</div>
+
+<div class="content">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-title">Overview</div>
+      <a href="#overview" class="sidebar-link">What it does</a>
+      <a href="#problem" class="sidebar-link">Problem statement</a>
+      <a href="#features" class="sidebar-link">Features</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-title">Technical</div>
+      <a href="#architecture" class="sidebar-link">Architecture</a>
+      <a href="#stack" class="sidebar-link">Tech stack</a>
+      <a href="#files" class="sidebar-link">File structure</a>
+      <a href="#algorithm" class="sidebar-link">Algorithm</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-title">Usage</div>
+      <a href="#workflow" class="sidebar-link">User workflow</a>
+      <a href="#api" class="sidebar-link">API endpoints</a>
+      <a href="#output" class="sidebar-link">Output format</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-title">Info</div>
+      <a href="#limitations" class="sidebar-link">Limitations</a>
+      <a href="#disclaimer" class="sidebar-link">Disclaimer</a>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main">
+
+    <!-- OVERVIEW -->
+    <div class="doc-section" id="overview">
+      <h2>What this system does</h2>
+      <p>The <strong style="color:var(--text)">Credit Card Fraud Detection System</strong> is an AI-powered web application that identifies fraudulent credit card transactions using machine learning. The system analyzes anonymized transaction features and classifies each transaction as <strong style="color:var(--text)">fraudulent or legitimate</strong> in real-time.</p>
+      <p>A user inputs transaction feature values through the web interface. The backend processes these features using a trained Soft Voting Ensemble classifier combining Random Forest, Logistic Regression, and XGBoost — returning a prediction along with a confidence score within seconds.</p>
+
+      <div class="feature-grid" style="margin-top:16px;">
+        <div class="feature-card">
+          <div class="feature-card-icon">🤖</div>
+          <div class="feature-card-title">Ensemble ML model</div>
+          <div class="feature-card-desc">Combines Random Forest, Logistic Regression, and XGBoost via Soft Voting for ~99% accuracy and ~90% fraud recall.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-card-icon">⚡</div>
+          <div class="feature-card-title">Real-time prediction</div>
+          <div class="feature-card-desc">Instant fraud classification with confidence scores. No installation needed — runs entirely in the browser.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-card-icon">🔍</div>
+          <div class="feature-card-title">Feature selection</div>
+          <div class="feature-card-desc">Reduced from 30 to 10 key features using Random Forest importance — simplifying input without losing accuracy.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-card-icon">⚖️</div>
+          <div class="feature-card-title">SMOTE balancing</div>
+          <div class="feature-card-desc">Handles the highly imbalanced dataset (only ~0.17% fraud) using Synthetic Minority Oversampling.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROBLEM -->
+    <div class="doc-section" id="problem">
+      <h2>Problem statement</h2>
+      <p>Fraud detection in financial transactions is one of the most critical challenges in modern banking. With millions of transactions processed daily, manual verification is impractical, and traditional rule-based systems fail to detect evolving fraud patterns.</p>
+      <p>The Kaggle credit card dataset contains only ~492 fraud cases out of 284,807 transactions — a severe class imbalance. This system provides an intelligent, scalable, and automated approach to detect fraud in real-time while handling this imbalance effectively.</p>
+
+      <h3>Target users</h3>
+      <ul>
+        <li><strong>Banking and financial institutions</strong> requiring automated fraud screening pipelines</li>
+        <li><strong>Developers and researchers</strong> studying ML-based anomaly detection in financial data</li>
+        <li><strong>Security analysts</strong> wanting a real-time transaction risk assessment tool</li>
+      </ul>
+    </div>
+
+    <!-- FEATURES -->
+    <div class="doc-section" id="features">
+      <h2>Features</h2>
+      <table class="spec-table">
+        <thead><tr><th>Feature</th><th>Description</th><th></th></tr></thead>
+        <tbody>
+          <tr><td>Transaction input</td><td>Enter 10 key PCA-transformed features (V2, V3, V4, V7, V9, V10, V12, V14, V16, V17)</td><td><span class="badge badge-green">Live</span></td></tr>
+          <tr><td>Real-time prediction</td><td>Instantly classify transaction as Fraud or Normal</td><td><span class="badge badge-green">Live</span></td></tr>
+          <tr><td>Confidence score</td><td>Probability score (0–100%) output from ensemble model</td><td><span class="badge badge-green">Live</span></td></tr>
+          <tr><td>Ensemble classifier</td><td>Soft Voting Classifier combining RF + LR + XGBoost</td><td><span class="badge badge-green">Live</span></td></tr>
+          <tr><td>SMOTE balancing</td><td>Handles imbalanced training data via oversampling</td><td><span class="badge badge-green">Live</span></td></tr>
+          <tr><td>Feature selection</td><td>30 → 10 features via Random Forest importance ranking</td><td><span class="badge badge-green">Live</span></td></tr>
+          <tr><td>Flask Python backend</td><td>Server-side model inference and data processing</td><td><span class="badge badge-green">Live</span></td></tr>
+          <tr><td>Algorithm explainer</td><td>Visual step-by-step walkthrough of the ML pipeline</td><td><span class="badge badge-green">Live</span></td></tr>
+          <tr><td>ROC-AUC evaluation</td><td>Model evaluated on precision, recall, and ROC-AUC metrics</td><td><span class="badge badge-blue">Backend</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ARCHITECTURE -->
+    <div class="doc-section" id="architecture">
+      <h2>Architecture</h2>
+      <p>The system operates as a full-stack web application with a Python Flask backend handling all ML inference.</p>
+
+      <h3>System flow</h3>
+      <div class="flow">
+        <div class="flow-row">
+          <div class="flow-box blue">Browser (index.html) — User inputs transaction features</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-box amber">Flask Backend (app.py :5000) — Preprocessing + model inference</div>
+        </div>
+        <div class="flow-row" style="justify-content:flex-end;">
+          <div class="flow-box green" style="max-width:60%;">Voting Classifier → JSON result returned to browser</div>
+        </div>
+      </div>
+
+      <h3>ML training pipeline</h3>
+      <div class="flow">
+        <div class="flow-row">
+          <div class="flow-box blue">Raw Dataset (284,807 rows)</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-box amber">StandardScaler + SMOTE</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-box purple">Feature Selection (Top 10)</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-box green">Voting Classifier</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STACK -->
+    <div class="doc-section" id="stack">
+      <h2>Tech stack</h2>
+      <table class="spec-table">
+        <thead><tr><th>Layer</th><th>Technology</th></tr></thead>
+        <tbody>
+          <tr><td>Frontend UI</td><td>HTML5, CSS3, Vanilla JavaScript</td></tr>
+          <tr><td>Fonts</td><td>DM Sans, JetBrains Mono (Google Fonts)</td></tr>
+          <tr><td>Backend</td><td>Python 3.x, Flask 3.0, flask-cors</td></tr>
+          <tr><td>ML models</td><td>Scikit-learn (Random Forest, Logistic Regression), XGBoost</td></tr>
+          <tr><td>Imbalance handling</td><td>imbalanced-learn (SMOTE)</td></tr>
+          <tr><td>Data processing</td><td>Pandas, NumPy, StandardScaler</td></tr>
+          <tr><td>Model persistence</td><td>Joblib / Pickle</td></tr>
+          <tr><td>Dataset source</td><td>Kaggle — Credit Card Fraud Detection</td></tr>
+          <tr><td>Dev server</td><td>VS Code Live Server (port 5500)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- FILES -->
+    <div class="doc-section" id="files">
+      <h2>File structure</h2>
+      <div class="file-tree">
+        <div><span class="ft-dir">fraud-detection/</span></div>
+        <div class="ft-indent"><span class="ft-dir">js/</span></div>
+        <div class="ft-indent2"><span class="ft-file">common.js</span> <span class="ft-comment">— shared utilities</span></div>
+        <div class="ft-indent2"><span class="ft-file">predict.js</span> <span class="ft-comment">— prediction logic + API calls</span></div>
+        <div class="ft-indent2"><span class="ft-file">script.js</span> <span class="ft-comment">— home page scripts</span></div>
+        <div class="ft-indent"><span class="ft-dir">assets/</span> <span class="ft-comment">— images and icons</span></div>
+        <div class="ft-indent"><span class="ft-file">index.html</span> <span class="ft-comment">— home page</span></div>
+        <div class="ft-indent"><span class="ft-file">detection.html</span> <span class="ft-comment">— transaction input + prediction page</span></div>
+        <div class="ft-indent"><span class="ft-file">about.html</span> <span class="ft-comment">— about fraud detection page</span></div>
+        <div class="ft-indent"><span class="ft-file">algorithm.html</span> <span class="ft-comment">— ML pipeline explainer</span></div>
+        <div class="ft-indent"><span class="ft-file">docs.html</span> <span class="ft-comment">— this documentation page</span></div>
+        <div class="ft-indent"><span class="ft-file">styles.css</span> <span class="ft-comment">— global stylesheet</span></div>
+        <div class="ft-indent"><span class="ft-file">app.py</span> <span class="ft-comment">— Flask Python backend + ML inference</span></div>
+        <div class="ft-indent"><span class="ft-file">train_model.py</span> <span class="ft-comment">— model training script</span></div>
+        <div class="ft-indent"><span class="ft-file">model.pkl</span> <span class="ft-comment">— saved trained ensemble model</span></div>
+        <div class="ft-indent"><span class="ft-file">scaler.pkl</span> <span class="ft-comment">— saved StandardScaler</span></div>
+        <div class="ft-indent"><span class="ft-file">requirements.txt</span> <span class="ft-comment">— Python dependencies</span></div>
+        <div class="ft-indent"><span class="ft-file">README.md</span> <span class="ft-comment">— project readme</span></div>
+      </div>
+    </div>
+
+    <!-- ALGORITHM -->
+    <div class="doc-section" id="algorithm">
+      <h2>Algorithm — Ensemble Classifier</h2>
+      <table class="spec-table">
+        <thead><tr><th>Property</th><th>Value</th></tr></thead>
+        <tbody>
+          <tr><td>Final model</td><td>Soft Voting Classifier (ensemble)</td></tr>
+          <tr><td>Base models</td><td>Random Forest + Logistic Regression + XGBoost</td></tr>
+          <tr><td>Imbalance method</td><td>SMOTE (Synthetic Minority Oversampling Technique)</td></tr>
+          <tr><td>Feature count</td><td>10 (reduced from 30 via RF importance)</td></tr>
+          <tr><td>Top features</td><td><code>V14, V10, V4, V17, V3, V12, V16, V2, V7, V9</code></td></tr>
+          <tr><td>Accuracy</td><td>~99%</td></tr>
+          <tr><td>Recall (Fraud)</td><td>~90%</td></tr>
+          <tr><td>ROC-AUC</td><td>~0.97</td></tr>
+          <tr><td>Dataset</td><td>Kaggle Credit Card Fraud Dataset (284,807 transactions)</td></tr>
+          <tr><td>Task type</td><td>Binary classification (Fraud / Normal)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- WORKFLOW -->
+    <div class="doc-section" id="workflow">
+      <h2>User workflow</h2>
+      <ul>
+        <li><strong>Step 1:</strong> Open <code>index.html</code> and navigate to the Detection page</li>
+        <li><strong>Step 2:</strong> Enter the 10 transaction feature values (V2, V3, V4, V7, V9, V10, V12, V14, V16, V17)</li>
+        <li><strong>Step 3:</strong> Click "Analyze Transaction"</li>
+        <li><strong>Step 4:</strong> The app sends feature values to the Flask backend via POST request</li>
+        <li><strong>Step 5:</strong> Backend scales input, runs ensemble inference, returns JSON result</li>
+        <li><strong>Step 6:</strong> View prediction label — <em>Fraudulent</em> or <em>Normal</em></li>
+        <li><strong>Step 7:</strong> Review confidence score and recommendation</li>
+      </ul>
+    </div>
+
+    <!-- API -->
+    <div class="doc-section" id="api">
+      <h2>API endpoints (Flask backend)</h2>
+      <table class="spec-table">
+        <thead><tr><th>Endpoint</th><th>Method</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><code>/</code></td><td><span class="badge badge-blue">GET</span></td><td>Health check — returns server status and model info</td></tr>
+          <tr><td><code>/health</code></td><td><span class="badge badge-blue">GET</span></td><td>Simple alive check — returns <code>{"status":"ok"}</code></td></tr>
+          <tr><td><code>/predict</code></td><td><span class="badge badge-green">POST</span></td><td>Main endpoint — accepts transaction features, returns fraud prediction</td></tr>
+        </tbody>
+      </table>
+
+      <h3>POST /predict — request body</h3>
+      <p>Send JSON with the 10 selected transaction features:</p>
+      <pre style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:14px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text);overflow-x:auto;margin-top:8px;">{
+  "features": {
+    "V14": -2.31,
+    "V10": -3.54,
+    "V4":   2.03,
+    "V17": -4.21,
+    "V3":  -3.12,
+    "V12": -5.36,
+    "V16": -1.14,
+    "V2":  -1.78,
+    "V7":  -0.22,
+    "V9":  -2.59
+  }
+}</pre>
+    </div>
+
+    <!-- OUTPUT -->
+    <div class="doc-section" id="output">
+      <h2>Output format</h2>
+      <pre style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:14px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text);overflow-x:auto;line-height:1.8;">{
+  "success": true,
+  "prediction": {
+    "status":         "fraud",
+    "label":          "Fraudulent Transaction — High Confidence",
+    "confidence":     94,
+    "color":          "#f85149",
+    "explanation":    "Ensemble model flagged this transaction as fraudulent with 94% confidence...",
+    "recommendation": "Block transaction. Initiate manual review and notify cardholder.",
+    "model_votes": {
+      "random_forest":      "fraud",
+      "logistic_regression":"fraud",
+      "xgboost":            "fraud"
+    }
+  },
+  "model": {
+    "name":    "Soft Voting Ensemble Classifier",
+    "type":    "Binary Classification",
+    "metrics": { "accuracy": "~99%", "recall_fraud": "~90%", "roc_auc": "~0.97" }
+  }
+}</pre>
+    </div>
+
+    <!-- LIMITATIONS -->
+    <div class="doc-section" id="limitations">
+      <h2>Limitations</h2>
+      <ul>
+        <li><strong>PCA features only</strong> — the model uses anonymized PCA features (V1–V28), not raw transaction data</li>
+        <li><strong>Static dataset</strong> — model trained on historical Kaggle data; may not generalize to all real-world fraud patterns</li>
+        <li><strong>Precision trade-off</strong> — high recall (~90%) means some false positives; legitimate transactions may be flagged</li>
+        <li><strong>No live feed integration</strong> — not connected to real banking APIs in this version</li>
+        <li><strong>Limited features</strong> — Amount and Time features excluded in current feature-selected model</li>
+        <li><strong>Model retraining needed</strong> — fraud patterns evolve; periodic retraining required for production use</li>
+      </ul>
+    </div>
+
+    <!-- DISCLAIMER -->
+    <div class="doc-section" id="disclaimer">
+      <h2>Disclaimer</h2>
+      <p>This system is developed as an <strong style="color:var(--text)">academic research project</strong> for educational purposes only. It is <strong style="color:var(--red)">not a certified financial security tool</strong> and must not be used as a substitute for professional fraud detection systems in production banking environments.</p>
+      <p>All predictions generated by this system are for demonstrative purposes only. Any deployment in a real-world financial context must undergo thorough validation, compliance review, and integration with institutional security infrastructure.</p>
+      <p style="color:var(--hint);font-size:13px;margin-top:8px;">© 2026 Credit Card Fraud Detection | Academic Research Project | Educational Use Only</p>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

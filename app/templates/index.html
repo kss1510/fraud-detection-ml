@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fraud Detection</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #0f172a;
+            color: white;
+            text-align: center;
+        }
+        h1 {
+            margin-top: 20px;
+        }
+        .container {
+            width: 60%;
+            margin: auto;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            margin-top: 20px;
+        }
+        input {
+            padding: 8px;
+            border-radius: 6px;
+            border: none;
+            text-align: center;
+        }
+        button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: #22c55e;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 22px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>💳 Fraud Detection System</h1>
+
+<div class="container">
+
+    <p>Enter Key Transaction Features:</p>
+
+    <div class="grid" id="inputs"></div>
+
+    <button onclick="predict()">Predict</button>
+    <button onclick="fillSample()">Auto Fill Sample</button>
+
+    <p id="result"></p>
+
+</div>
+
+<script>
+    let featureNames = ["V14","V10","V4","V17","V3","V12","V16","V2","V7","V9"];
+
+    // Create inputs
+    for (let i = 0; i < featureNames.length; i++) {
+        let input = document.createElement("input");
+        input.type = "number";
+        input.placeholder = featureNames[i];
+        input.id = "f" + i;
+        document.getElementById("inputs").appendChild(input);
+    }
+
+    function predict() {
+        let features = [];
+
+        for (let i = 0; i < featureNames.length; i++) {
+            let val = document.getElementById("f" + i).value;
+            features.push(parseFloat(val));
+        }
+
+        fetch("/predict", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({features: features})
+        })
+        .then(res => res.json())
+        .then(data => {
+            document.getElementById("result").innerHTML =
+                data.Fraud
+                ? `🚨 Fraud Detected (Confidence: ${data.Confidence}%)`
+                : `✅ Normal Transaction (Confidence: ${data.Confidence}%)`;
+        });
+    }
+
+    function fillSample() {
+        let sample = [-2.3, 3.2, 4.0, -2.8, -1.6, -2.9, -1.1, 1.9, -2.5, -2.7];
+
+        for (let i = 0; i < sample.length; i++) {
+            document.getElementById("f" + i).value = sample[i];
+        }
+    }
+</script>
+
+</body>
+</html>
